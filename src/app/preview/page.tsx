@@ -7,6 +7,7 @@ import { Clock } from "@/components/today/Clock";
 import { WeatherChip } from "@/components/today/WeatherChip";
 import { THEME_LIST, type ThemeId } from "@/lib/themes/registry";
 import { IconCheck } from "@/components/ui/Icons";
+import { AUTHOR } from "@/lib/site";
 
 // Example content shown to visitors. Clearly labeled; nothing here is real
 // user data and nothing can be edited without an account.
@@ -25,7 +26,7 @@ export default function PreviewPage() {
 
       <main className="relative z-10 mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-5 py-8 md:px-8">
         <header className="mb-10 flex items-center justify-between">
-          <span className="display text-lg text-ink">Orbit</span>
+          <h1 className="display text-lg text-ink">Orbit</h1>
           <div className="flex items-center gap-2">
             <span className="eyebrow hidden sm:block">Preview</span>
             <Link
@@ -81,7 +82,7 @@ export default function PreviewPage() {
         </section>
 
         <section className="rise mb-12" style={{ "--stagger-i": 2 } as React.CSSProperties}>
-          <h2 className="eyebrow mb-3">Eleven worlds · try them</h2>
+          <h2 className="eyebrow mb-3">Fifteen worlds · try them</h2>
           <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Preview theme">
             {THEME_LIST.map((t) => {
               const active = theme === t.id;
@@ -103,8 +104,8 @@ export default function PreviewPage() {
             })}
           </div>
           <p className="mt-3 max-w-md text-[13px] text-ink-faint">
-            Every theme is a living scene that follows real weather and the real
-            position of the sun over Richmond Hill.
+            Every theme is an animated scene. Most of them follow the live
+            weather, the position of the sun, or both.
           </p>
         </section>
 
@@ -113,6 +114,9 @@ export default function PreviewPage() {
           <Link href="/login" className="text-accent hover:underline">
             Sign in to begin
           </Link>
+          <a href={AUTHOR.url} className="transition-colors hover:text-ink-dim sm:ml-auto">
+            Made by {AUTHOR.name}
+          </a>
         </footer>
       </main>
     </div>
