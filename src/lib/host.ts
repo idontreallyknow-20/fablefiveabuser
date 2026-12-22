@@ -5,6 +5,10 @@
 
 export const STATIC_HOST = process.env.NEXT_PUBLIC_STATIC_HOST === "1";
 
+/** Whether visitors are offered an account. The static copy is a preview only, unless it is
+    built with NEXT_PUBLIC_ACCOUNTS=1 (do that once the database is running). */
+export const ACCOUNTS = !STATIC_HOST || process.env.NEXT_PUBLIC_ACCOUNTS === "1";
+
 /** Folder the site is served from, such as "/orbit". Empty on its own domain. */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

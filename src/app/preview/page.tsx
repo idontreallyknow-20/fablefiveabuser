@@ -8,6 +8,7 @@ import { WeatherChip } from "@/components/today/WeatherChip";
 import { THEME_LIST, type ThemeId } from "@/lib/themes/registry";
 import { IconCheck } from "@/components/ui/Icons";
 import { AUTHOR } from "@/lib/site";
+import { ACCOUNTS } from "@/lib/host";
 
 // Example content shown to visitors. Clearly labeled; nothing here is real
 // user data and nothing can be edited without an account.
@@ -28,13 +29,15 @@ export default function PreviewPage() {
         <header className="mb-10 flex items-center justify-between">
           <h1 className="display text-lg text-ink">Orbit</h1>
           <div className="flex items-center gap-2">
-            <span className="eyebrow hidden sm:block">Preview</span>
-            <Link
-              href="/login"
-              className="rounded-xl border border-(--accent)/35 bg-accent-soft px-4 py-2 text-[13px] font-medium text-accent transition-colors hover:bg-(--accent)/22"
-            >
-              Sign in
-            </Link>
+            <span className={ACCOUNTS ? "eyebrow hidden sm:block" : "eyebrow"}>Preview</span>
+            {ACCOUNTS && (
+              <Link
+                href="/login"
+                className="rounded-xl border border-(--accent)/35 bg-accent-soft px-4 py-2 text-[13px] font-medium text-accent transition-colors hover:bg-(--accent)/22"
+              >
+                Sign in
+              </Link>
+            )}
           </div>
         </header>
 
@@ -50,8 +53,8 @@ export default function PreviewPage() {
           />
           <p className="mt-4 max-w-md text-sm text-ink-dim">
             A quiet place for the day. Live weather, real sky, your three
-            priorities, your music. This is a look around; an account makes it
-            yours.
+            priorities, your music.{" "}
+            {ACCOUNTS ? "This is a look around; an account makes it yours." : "This is a preview: pick a world below and watch it move."}
           </p>
         </section>
 
@@ -111,9 +114,11 @@ export default function PreviewPage() {
 
         <footer className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 text-[13px] text-ink-faint">
           <span>Tasks, projects, training, reflection, Spotify, Google Calendar.</span>
-          <Link href="/login" className="text-accent hover:underline">
-            Sign in to begin
-          </Link>
+          {ACCOUNTS && (
+            <Link href="/login" className="text-accent hover:underline">
+              Sign in to begin
+            </Link>
+          )}
           <a href={AUTHOR.url} className="transition-colors hover:text-ink-dim sm:ml-auto">
             Made by {AUTHOR.name}
           </a>
