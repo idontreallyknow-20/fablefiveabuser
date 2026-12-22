@@ -3,14 +3,14 @@
 A personal dashboard for the day: one big clock, three priorities, and the
 rest of your life one click away, set over an animated scene that follows the
 real weather and sky. Next.js, Tailwind and Supabase. Built by
-[Joseph Leung](https://josephleung-site.vercel.app).
+[Joseph Leung](https://idontreallyknow-20.github.io).
 
 ![Orbit's Today screen with example tasks: a large clock, three priorities, tasks due soon and task counts over a rainy city at night](docs/images/today.png)
 
 *Today, running locally with example tasks and example weather.*
 
-**See it without an account:** open `/preview` on
-[the deployed app](https://aesthetic-inky-seven.vercel.app/preview), or run it
+**See it without an account:** open
+[the live copy](https://idontreallyknow-20.github.io/orbit/), or run it
 locally. Sign-ups are closed by default, because it is built for one owner.
 
 ## What it does
@@ -93,4 +93,4 @@ site address comes from `NEXT_PUBLIC_APP_URL`.
 
 ## Credit
 
-Made by [Joseph Leung](https://josephleung-site.vercel.app).
+Made by [Joseph Leung](https://idontreallyknow-20.github.io).

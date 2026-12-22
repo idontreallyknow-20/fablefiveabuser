@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSpotifyStatus } from "@/lib/spotify/useSpotify";
+import { api } from "@/lib/api";
 
 declare global {
   interface Window {
@@ -44,7 +45,7 @@ export function WebPlayer() {
         name: "Orbit",
         getOAuthToken: async (cb) => {
           try {
-            const res = await fetch("/api/spotify/token");
+            const res = await api("/api/spotify/token");
             if (!res.ok) return;
             const d = await res.json();
             cb(d.accessToken);

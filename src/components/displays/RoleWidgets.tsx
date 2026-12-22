@@ -3,13 +3,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Clock } from "@/components/today/Clock";
+import { api } from "@/lib/api";
 
 /** side-display extras: recently played (server route may 503 gracefully) */
 export function DisplaySpotifyExtras() {
   const { data } = useQuery({
     queryKey: ["spotify", "recent"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/recent");
+      const res = await api("/api/spotify/recent");
       if (!res.ok) return { items: [] as { name: string; artists: string; playedAt: string }[] };
       return res.json() as Promise<{ items: { name: string; artists: string; playedAt: string }[] }>;
     },

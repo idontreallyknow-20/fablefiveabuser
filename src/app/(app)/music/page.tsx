@@ -11,6 +11,7 @@ import { useToast } from "@/components/ui/Toast";
 import { useSettings } from "@/lib/settings/store";
 import { extractMutedColor } from "@/lib/spotify/glow";
 import { useSpotifyPlayback, useSpotifyStatus } from "@/lib/spotify/useSpotify";
+import { api } from "@/lib/api";
 
 interface RecentItem {
   name: string;
@@ -60,7 +61,7 @@ export default function MusicPage() {
   const { data: recent } = useQuery({
     queryKey: ["spotify", "recent"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/recent");
+      const res = await api("/api/spotify/recent");
       if (!res.ok) return { items: [] as RecentItem[] };
       return res.json() as Promise<{ items: RecentItem[] }>;
     },
@@ -71,7 +72,7 @@ export default function MusicPage() {
   const { data: playlists } = useQuery({
     queryKey: ["spotify", "playlists"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/playlists");
+      const res = await api("/api/spotify/playlists");
       if (!res.ok) return { playlists: [] as PlaylistItem[] };
       return res.json() as Promise<{ playlists: PlaylistItem[] }>;
     },
@@ -114,7 +115,7 @@ export default function MusicPage() {
     queryFn: async (): Promise<LyricsPayload> => {
       const params = new URLSearchParams({ artist: primaryArtist, title: track?.name ?? "" });
       if (track?.durationMs) params.set("durationS", String(Math.round(track.durationMs / 1000)));
-      const res = await fetch(`/api/lyrics?${params.toString()}`);
+      const res = await api(`/api/lyrics?${params.toString()}`);
       if (!res.ok) return { synced: null, plain: null };
       return res.json();
     },
@@ -124,7 +125,7 @@ export default function MusicPage() {
   });
 
   const playUri = async (uri: string) => {
-    const res = await fetch("/api/spotify/control", {
+    const res = await api("/api/spotify/control", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ action: "playUri", uri }),

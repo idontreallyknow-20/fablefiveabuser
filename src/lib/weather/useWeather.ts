@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSettings } from "@/lib/settings/store";
 import type { WeatherGate } from "@/lib/themes/registry";
+import { api } from "@/lib/api";
 
 export interface CurrentWeather {
   temperature: number;
@@ -45,7 +46,7 @@ export function useWeather() {
   return useQuery<WeatherData>({
     queryKey: ["weather", location.lat, location.lon],
     queryFn: async () => {
-      const res = await fetch(`/api/weather?lat=${location.lat}&lon=${location.lon}`);
+      const res = await api(`/api/weather?lat=${location.lat}&lon=${location.lon}`);
       if (!res.ok) throw new Error("Weather unavailable");
       return res.json();
     },

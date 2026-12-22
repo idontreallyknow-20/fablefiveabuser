@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { useAssistant } from "@/lib/assistant/store";
 import { useCreateTask, useTasks } from "@/lib/data/tasks";
 import { IconCheck, IconPlus, IconSpark } from "@/components/ui/Icons";
+import { api } from "@/lib/api";
+import { STATIC_HOST } from "@/lib/host";
 
 interface ProposedTask {
   title: string;
@@ -67,7 +69,7 @@ export function AssistantPanel() {
     setTurns(history);
     setBusy(true);
     try {
-      const res = await fetch("/api/assistant", {
+      const res = await api("/api/assistant", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -145,7 +147,9 @@ export function AssistantPanel() {
 
         <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
           {!configured && (
-            <p className="font-mono text-[12px] text-ink-faint">ANTHROPIC_API_KEY</p>
+            <p className="font-mono text-[12px] text-ink-faint">
+              {STATIC_HOST ? "Needs a server, so it is off in this copy of Orbit." : "ANTHROPIC_API_KEY"}
+            </p>
           )}
           {configured && turns.length === 0 && (
             <p className="font-mono text-[12px] text-ink-faint">—</p>

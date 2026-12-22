@@ -83,3 +83,13 @@ the default location; change it in Space -> Connections.
 Space -> Data -> Download export produces a complete JSON of your data.
 Supabase also keeps daily backups on paid plans; on the free tier, export
 regularly.
+
+## Static copy (GitHub Pages)
+
+`npm run build:static` writes a copy with no server to `out/`, for
+https://idontreallyknow-20.github.io/orbit/. Copy `out/` to the `orbit` folder of the
+`idontreallyknow-20.github.io` repository to publish it.
+
+Works there: the preview, sign-in, and everything stored in Supabase (tasks, projects,
+training, reflection, sounds, themes), plus weather. Off there, because each needs a secret
+key on a server: Spotify, Google Calendar, the assistant and new sign-ups.

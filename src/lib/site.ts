@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { STATIC_HOST } from "@/lib/host";
 
 /**
  * Public origin used for canonical URLs, social cards, robots and sitemap.
@@ -9,13 +10,16 @@ export const SITE_URL = (
 ).replace(/\/+$/, "");
 
 export const AUTHOR = {
-  id: "https://josephleung-site.vercel.app/#joseph",
+  id: "https://idontreallyknow-20.github.io/#joseph",
   name: "Joseph Leung",
-  url: "https://josephleung-site.vercel.app",
+  url: "https://idontreallyknow-20.github.io",
 };
 
 /** Pages a logged-out visitor can open and that belong in search results. */
 export const PUBLIC_ROUTES = ["/preview", "/login"] as const;
+
+/** Address of the preview in search results. On a static host it is also the front page. */
+export const PREVIEW_PATH = STATIC_HOST ? "/" : "/preview";
 
 export const OG_IMAGE = {
   url: "/og.png",
@@ -29,7 +33,7 @@ export const OG_IMAGE = {
  * new route stays private until it opts in here.
  */
 export function publicMetadata(page: {
-  path: (typeof PUBLIC_ROUTES)[number];
+  path: (typeof PUBLIC_ROUTES)[number] | "/";
   title: string;
   description: string;
 }): Metadata {
