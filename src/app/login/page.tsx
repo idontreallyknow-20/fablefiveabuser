@@ -69,7 +69,8 @@ function LoginInner() {
         setMode("signin");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      setError(/fetch|network/i.test(message) ? "Orbit's database is off or can't be reached. The preview still works." : message);
     } finally {
       setLoading(false);
     }
