@@ -97,7 +97,7 @@ function ProjectCard({ project, counts }: { project: Project; counts: Counts }) 
           </>
         ) : (
           <Link
-            href={`/projects/${project.id}`}
+            href={`/projects/view?id=${project.id}`}
             className="display min-w-0 flex-1 truncate text-lg text-ink transition-colors hover:text-accent"
           >
             {project.name}

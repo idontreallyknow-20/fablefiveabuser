@@ -56,7 +56,7 @@ export default function DisplaysPage() {
         {thisRegistered ? (
           <p className="text-sm text-ink-dim">
             This screen is registered. Open its view at{" "}
-            <Link href={`/display/${localId}`} className="text-accent hover:underline">
+            <Link href={`/display/view?id=${localId}`} className="text-accent hover:underline">
               /display
             </Link>
             .
@@ -126,7 +126,7 @@ export default function DisplaysPage() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Link
-                    href={`/display/${d.id}`}
+                    href={`/display/view?id=${d.id}`}
                     className="rounded-lg px-2.5 py-1.5 text-[13px] text-accent transition-colors hover:bg-accent-soft"
                   >
                     Open view

@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/host";
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -56,7 +57,7 @@ export function NotificationEngine() {
         if (enabled.get(category) === false) return;
         fired.current.add(key);
         try {
-          new Notification(title, { body, silent: true, icon: "/icons/icon-192.png" });
+          new Notification(title, { body, silent: true, icon: asset("/icons/icon-192.png") });
         } catch {
           return;
         }

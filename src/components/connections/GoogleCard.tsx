@@ -6,6 +6,8 @@ import { ActionButton, Button } from "@/components/ui/Button";
 import { IconGoogle } from "@/components/ui/Icons";
 import { useToast } from "@/components/ui/Toast";
 import { ConnectLink, EnvKeys, Stepper } from "./Stepper";
+import { api } from "@/lib/api";
+import { STATIC_HOST } from "@/lib/host";
 
 const STEPS = ["Keys", "Connect", "Import"];
 
@@ -37,7 +39,7 @@ function useGoogleStatus() {
   return useQuery<GoogleStatus>({
     queryKey: ["google", "status"],
     queryFn: async () => {
-      const res = await fetch("/api/google/status");
+      const res = await api("/api/google/status");
       if (!res.ok) throw new Error("status failed");
       return res.json();
     },
@@ -72,7 +74,7 @@ export function GoogleCard({ error }: { error?: string | null }) {
   const { data: calendars } = useQuery<{ calendars: CalendarRow[] }>({
     queryKey: ["google", "calendars"],
     queryFn: async () => {
-      const res = await fetch("/api/google/calendars");
+      const res = await api("/api/google/calendars");
       if (!res.ok) throw new Error("calendars failed");
       return res.json();
     },
@@ -82,7 +84,7 @@ export function GoogleCard({ error }: { error?: string | null }) {
 
   const updateSelection = useMutation({
     mutationFn: async (selected: string[]) => {
-      const res = await fetch("/api/google/calendars", {
+      const res = await api("/api/google/calendars", {
         method: "PATCH",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ selectedCalendars: selected }),
@@ -95,7 +97,7 @@ export function GoogleCard({ error }: { error?: string | null }) {
   });
 
   const runSync = async (successPrefix: string) => {
-    const res = await fetch("/api/google/sync", { method: "POST" });
+    const res = await api("/api/google/sync", { method: "POST" });
     if (!res.ok) {
       const d = (await res.json().catch(() => null)) as { error?: string } | null;
       toast(d?.error ?? "Sync failed", "error");
@@ -107,6 +109,18 @@ export function GoogleCard({ error }: { error?: string | null }) {
   };
 
   if (!status) return <div className="surface h-28 animate-pulse" aria-hidden />;
+
+  if (STATIC_HOST) {
+    return (
+      <section className="surface p-5" aria-label="Google Calendar">
+        <div className="mb-2 flex items-center gap-2.5">
+          <IconGoogle size={18} className="text-ink-dim" />
+          <h2 className="text-sm font-medium text-ink">Google Calendar</h2>
+        </div>
+        <p className="text-[13px] text-ink-faint">Needs a server to keep its key private, so it is off in this copy of Orbit.</p>
+      </section>
+    );
+  }
 
   const step = !status.configured ? 0 : !status.connected ? 1 : 2;
 
@@ -177,7 +191,7 @@ export function GoogleCard({ error }: { error?: string | null }) {
                     variant="quiet"
                     aria-label={`Disconnect ${a.email || a.label}`}
                     onClick={async () => {
-                      const res = await fetch(`/api/google/accounts/${a.id}`, {
+                      const res = await api(`/api/google/accounts/${a.id}`, {
                         method: "DELETE",
                       });
                       if (res.ok) {

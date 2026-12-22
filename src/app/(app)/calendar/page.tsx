@@ -22,6 +22,7 @@ import { TaskEditModal } from "@/components/projects/TaskEditModal";
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/ui/Segmented";
 import { IconChevronLeft, IconChevronRight } from "@/components/ui/Icons";
+import { api } from "@/lib/api";
 
 type View = "month" | "week" | "agenda";
 
@@ -61,7 +62,7 @@ function useMonthEvents(enabled: boolean) {
   return useQuery<{ events: OrbitEvent[] }>({
     queryKey: ["google", "events", "month"],
     queryFn: async () => {
-      const res = await fetch("/api/google/events?range=month");
+      const res = await api("/api/google/events?range=month");
       if (!res.ok) throw new Error("events failed");
       return res.json();
     },

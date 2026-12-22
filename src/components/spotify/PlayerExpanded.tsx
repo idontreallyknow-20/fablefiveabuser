@@ -7,6 +7,7 @@ import { useSettings } from "@/lib/settings/store";
 import type { SpotifyPlaybackState } from "@/lib/spotify/useSpotify";
 import { PlayerControls } from "./PlayerControls";
 import { IconDevice, IconSpotify, IconVolume } from "@/components/ui/Icons";
+import { api } from "@/lib/api";
 
 export function PlayerExpanded({
   open,
@@ -24,7 +25,7 @@ export function PlayerExpanded({
   const { data: devices } = useQuery({
     queryKey: ["spotify", "devices"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/devices");
+      const res = await api("/api/spotify/devices");
       if (!res.ok) return { devices: [] as { id: string; name: string; type: string; isActive: boolean }[] };
       return res.json() as Promise<{ devices: { id: string; name: string; type: string; isActive: boolean }[] }>;
     },
@@ -35,7 +36,7 @@ export function PlayerExpanded({
   const { data: playlists } = useQuery({
     queryKey: ["spotify", "playlists"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/playlists");
+      const res = await api("/api/spotify/playlists");
       if (!res.ok) return { playlists: [] as { id: string; name: string; uri: string; image: string | null; tracks: number }[] };
       return res.json() as Promise<{ playlists: { id: string; name: string; uri: string; image: string | null; tracks: number }[] }>;
     },
@@ -43,7 +44,7 @@ export function PlayerExpanded({
   });
 
   const control = async (action: string, body: Record<string, unknown> = {}) => {
-    const res = await fetch("/api/spotify/control", {
+    const res = await api("/api/spotify/control", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ action, ...body }),

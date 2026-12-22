@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { use, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import {
   useDisplay,
   useDisplayHeartbeat,
@@ -16,8 +17,8 @@ import { PlayerCard } from "@/components/spotify/PlayerCard";
 import { TodayEvents } from "@/components/calendar/TodayEvents";
 import { DisplayNerf, DisplayFitness, DisplaySpotifyExtras } from "@/components/displays/RoleWidgets";
 
-export default function DisplayView({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
+function DisplayView() {
+  const id = useSearchParams().get("id") ?? "";
   useDisplaysRealtime();
   useDisplayHeartbeat(id);
   const { data: display } = useDisplay(id);
@@ -140,5 +141,13 @@ export default function DisplayView({ params }: { params: Promise<{ id: string }
         </Link>
       </div>
     </div>
+  );
+}
+
+export default function DisplayPage() {
+  return (
+    <Suspense>
+      <DisplayView />
+    </Suspense>
   );
 }

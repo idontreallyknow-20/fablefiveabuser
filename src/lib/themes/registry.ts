@@ -320,7 +320,7 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
   "living-sky": {
     id: "living-sky",
     name: "Living Sky",
-    tagline: "The actual sky over Richmond Hill",
+    tagline: "The actual sky outside your window",
     weatherReactive: true,
     timeReactive: true,
     sky: { top: "#0a0e16", mid: "#101624", horizon: "#1a2233" },

@@ -6,6 +6,8 @@ import { ActionButton, Button } from "@/components/ui/Button";
 import { IconSpotify } from "@/components/ui/Icons";
 import { useToast } from "@/components/ui/Toast";
 import { ConnectLink, EnvKeys, Stepper } from "./Stepper";
+import { api } from "@/lib/api";
+import { STATIC_HOST } from "@/lib/host";
 
 const STEPS = ["Keys", "Connect", "Play"];
 
@@ -28,7 +30,7 @@ function useSpotifyDevices(enabled: boolean) {
   return useQuery<{ devices: Device[] }>({
     queryKey: ["spotify", "devices"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/devices");
+      const res = await api("/api/spotify/devices");
       if (!res.ok) throw new Error("devices failed");
       return res.json();
     },
@@ -45,6 +47,18 @@ export function SpotifyCard({ error }: { error?: string | null }) {
   const { toast } = useToast();
 
   if (!status) return <div className="surface h-28 animate-pulse" aria-hidden />;
+
+  if (STATIC_HOST) {
+    return (
+      <section className="surface p-5" aria-label="Spotify">
+        <div className="mb-2 flex items-center gap-2.5">
+          <IconSpotify size={18} className="text-ink-dim" />
+          <h2 className="text-sm font-medium text-ink">Spotify</h2>
+        </div>
+        <p className="text-[13px] text-ink-faint">Needs a server to keep its key private, so it is off in this copy of Orbit.</p>
+      </section>
+    );
+  }
 
   const step = !status.configured ? 0 : !status.connected ? 1 : 2;
   const activeDevice = devices.data?.devices.find((d) => d.isActive) ?? null;
@@ -93,7 +107,7 @@ export function SpotifyCard({ error }: { error?: string | null }) {
                       variant="quiet"
                       aria-label={`Make ${a.label || a.email} active`}
                       onClick={async () => {
-                        await fetch(`/api/spotify/accounts/${a.id}`, {
+                        await api(`/api/spotify/accounts/${a.id}`, {
                           method: "PATCH",
                           headers: { "content-type": "application/json" },
                           body: JSON.stringify({ active: true }),
@@ -109,7 +123,7 @@ export function SpotifyCard({ error }: { error?: string | null }) {
                     variant="quiet"
                     aria-label={`Disconnect ${a.label || a.email}`}
                     onClick={async () => {
-                      const res = await fetch(`/api/spotify/accounts/${a.id}`, {
+                      const res = await api(`/api/spotify/accounts/${a.id}`, {
                         method: "DELETE",
                       });
                       if (res.ok) {
@@ -142,7 +156,7 @@ export function SpotifyCard({ error }: { error?: string | null }) {
               size="sm"
               variant="primary"
               onAction={async () => {
-                const res = await fetch("/api/spotify/control", {
+                const res = await api("/api/spotify/control", {
                   method: "POST",
                   headers: { "content-type": "application/json" },
                   body: JSON.stringify({ action: "play" }),

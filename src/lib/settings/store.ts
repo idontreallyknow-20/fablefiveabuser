@@ -156,9 +156,9 @@ export const DEFAULT_SETTINGS: OrbitSettings = {
     showReminder: true,
   },
   location: {
-    name: "Richmond Hill, Ontario",
-    lat: 43.8828,
-    lon: -79.4403,
+    name: "Toronto, Ontario",
+    lat: 43.6532,
+    lon: -79.3832,
     timezone: "America/Toronto",
   },
   quietHours: { enabled: true, start: "23:00", end: "08:00" },

@@ -1,12 +1,14 @@
 // Orbit service worker: offline shell + static asset caching.
 // Network-first for pages (fresh data matters), cache-first for static assets.
 
-const VERSION = "orbit-v2";
+const VERSION = "orbit-v3";
+// folder the app is served from: "" on its own domain, "/orbit" on GitHub Pages
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
-const OFFLINE_URL = "/offline";
+const OFFLINE_URL = `${BASE}/offline`;
 // nav shells precached so the app opens instantly offline
-const PRECACHE_PAGES = [OFFLINE_URL, "/today", "/projects", "/calendar", "/sounds"];
+const PRECACHE_PAGES = [OFFLINE_URL, ...["/today", "/projects", "/calendar", "/sounds"].map((p) => BASE + p)];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -24,7 +26,7 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))),
+        Promise.all(keys.filter((k) => k.startsWith("orbit-") && !k.startsWith(VERSION)).map((k) => caches.delete(k))),
       )
       .then(() => self.clients.claim()),
   );
@@ -36,12 +38,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   // never cache api or auth traffic
-  if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname.startsWith(`${BASE}/api/`)) return;
 
   // static assets: cache-first
   if (
-    url.pathname.startsWith("/_next/static/") ||
-    url.pathname.startsWith("/icons/") ||
+    url.pathname.startsWith(`${BASE}/_next/static/`) ||
+    url.pathname.startsWith(`${BASE}/icons/`) ||
     url.pathname.endsWith(".woff2")
   ) {
     event.respondWith(
@@ -86,17 +88,17 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(payload.title || "Orbit", {
       body: payload.body || "",
-      icon: "/icons/icon-192.png",
-      badge: "/icons/icon-192.png",
+      icon: `${BASE}/icons/icon-192.png`,
+      badge: `${BASE}/icons/icon-192.png`,
       silent: true,
-      data: { url: payload.url || "/today" },
+      data: { url: BASE + (payload.url || "/today") },
     }),
   );
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = event.notification.data?.url || "/today";
+  const url = event.notification.data?.url || `${BASE}/today`;
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {

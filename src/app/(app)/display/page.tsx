@@ -10,7 +10,7 @@ export default function DisplayRedirect() {
   const localId = useLocalDisplayId();
 
   useEffect(() => {
-    if (localId) router.replace(`/display/${localId}`);
+    if (localId) router.replace(`/display/view?id=${localId}`);
   }, [router, localId]);
 
   if (localId) return null;

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   projectStatuses,
   useProject,
@@ -147,12 +147,12 @@ function ProjectHeader({ project, tasks }: { project: Project; tasks: Task[] }) 
   );
 }
 
-export default function ProjectDetailPage() {
+function ProjectView() {
   useTasksRealtime();
-  const params = useParams<{ id: string }>();
+  const id = useSearchParams().get("id") ?? "";
   const router = useRouter();
-  const { data: project, isLoading } = useProject(params.id);
-  const { data: tasks = [] } = useTasks({ projectId: params.id });
+  const { data: project, isLoading } = useProject(id);
+  const { data: tasks = [] } = useTasks({ projectId: id });
 
   const [view, setView] = useState<"list" | "board">("list");
   const [editing, setEditing] = useState<Task | null>(null);
@@ -213,5 +213,13 @@ export default function ProjectDetailPage() {
         onClose={() => setEditing(null)}
       />
     </div>
+  );
+}
+
+export default function ProjectPage() {
+  return (
+    <Suspense>
+      <ProjectView />
+    </Suspense>
   );
 }

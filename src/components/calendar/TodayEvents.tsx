@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { IconCalendar } from "@/components/ui/Icons";
 import { useSettings } from "@/lib/settings/store";
+import { api } from "@/lib/api";
 
 interface CalendarStatus {
   configured: boolean;
@@ -13,7 +14,7 @@ export function useCalendarStatus() {
   return useQuery<CalendarStatus>({
     queryKey: ["google", "status"],
     queryFn: async () => {
-      const res = await fetch("/api/google/status");
+      const res = await api("/api/google/status");
       if (!res.ok) throw new Error("status failed");
       return res.json();
     },
@@ -35,7 +36,7 @@ export function useTodayEvents(enabled: boolean) {
   return useQuery<{ events: OrbitEvent[] }>({
     queryKey: ["google", "events", "today"],
     queryFn: async () => {
-      const res = await fetch("/api/google/events?range=today");
+      const res = await api("/api/google/events?range=today");
       if (!res.ok) throw new Error("events failed");
       return res.json();
     },

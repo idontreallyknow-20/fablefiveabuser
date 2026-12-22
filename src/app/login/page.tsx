@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { asset, safeNext } from "@/lib/host";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { AtmosphereCanvas } from "@/components/atmosphere/AtmosphereCanvas";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
+import { api } from "@/lib/api";
 
 type Mode = "signin" | "signup" | "reset";
 
@@ -23,7 +25,7 @@ function LoginInner() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    fetch("/api/auth/signup")
+    api("/api/auth/signup")
       .then((r) => r.json())
       .then((d) => setSignupsOpen(Boolean(d.open)))
       .catch(() => {});
@@ -39,10 +41,10 @@ function LoginInner() {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw new Error(error.message);
-        router.replace(params.get("next") ?? "/today");
+        router.replace(safeNext(params.get("next")));
         router.refresh();
       } else if (mode === "signup") {
-        const res = await fetch("/api/auth/signup", {
+        const res = await api("/api/auth/signup", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ email, password, displayName }),
@@ -60,7 +62,7 @@ function LoginInner() {
         }
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: `${window.location.origin}${asset("/reset-password")}`,
         });
         if (error) throw new Error(error.message);
         setNotice("If that address has an account, a reset link is on its way.");

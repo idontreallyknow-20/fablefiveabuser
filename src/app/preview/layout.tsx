@@ -1,20 +1,22 @@
-import { AUTHOR, OG_IMAGE, publicMetadata, SITE_URL } from "@/lib/site";
+import { AUTHOR, OG_IMAGE, PREVIEW_PATH, publicMetadata, SITE_URL } from "@/lib/site";
 
 const description =
   "Look around Orbit, a personal dashboard with a big clock, live weather and three daily priorities, set over animated scenes. Try the themes without an account.";
 
 export const metadata = publicMetadata({
-  path: "/preview",
+  path: PREVIEW_PATH,
   title: "Orbit: a quiet personal dashboard for the day",
   description,
 });
 
+const PAGE_URL = `${SITE_URL}${PREVIEW_PATH}`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "@id": `${SITE_URL}/preview#app`,
+  "@id": `${PAGE_URL}#app`,
   name: "Orbit",
-  url: `${SITE_URL}/preview`,
+  url: PAGE_URL,
   description,
   image: `${SITE_URL}${OG_IMAGE.url}`,
   applicationCategory: "ProductivityApplication",

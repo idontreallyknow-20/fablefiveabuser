@@ -18,6 +18,7 @@ import {
   stopLofi,
   type LofiLayer,
 } from "@/lib/sound/lofi";
+import { api } from "@/lib/api";
 
 type Phase = "idle" | "running" | "paused" | "done";
 
@@ -255,7 +256,7 @@ export default function FocusPage() {
           <div className="flex justify-center">
             <button
               onClick={async () => {
-                const res = await fetch("/api/spotify/control", {
+                const res = await api("/api/spotify/control", {
                   method: "POST",
                   headers: { "content-type": "application/json" },
                   body: JSON.stringify({ action: "playUri", uri: focusPlaylistUri }),

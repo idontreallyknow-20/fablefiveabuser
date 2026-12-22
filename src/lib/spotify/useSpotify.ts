@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { extractMutedColor, useGlowStore } from "@/lib/spotify/glow";
+import { api } from "@/lib/api";
 
 export interface SpotifyAccount {
   id: string;
@@ -24,7 +25,7 @@ export function useSpotifyStatus() {
   return useQuery<SpotifyStatus>({
     queryKey: ["spotify", "status"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/status");
+      const res = await api("/api/spotify/status");
       if (!res.ok) throw new Error("status failed");
       return res.json();
     },
@@ -69,7 +70,7 @@ export function useSpotifyPlayback(enabled: boolean): SpotifyPlaybackState {
   const { data } = useQuery({
     queryKey: ["spotify", "playback"],
     queryFn: async () => {
-      const res = await fetch("/api/spotify/playback");
+      const res = await api("/api/spotify/playback");
       if (res.status === 204) return null;
       if (!res.ok) throw new Error("playback failed");
       return res.json() as Promise<{
@@ -105,7 +106,7 @@ export function useSpotifyPlayback(enabled: boolean): SpotifyPlaybackState {
     async (action: string, body?: Record<string, unknown>) => {
       setError(null);
       try {
-        const res = await fetch(`/api/spotify/control`, {
+        const res = await api(`/api/spotify/control`, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ action, ...body }),
